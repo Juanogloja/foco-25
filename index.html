@@ -1,1 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Focus Sprint · Juano Labs</title><link rel="stylesheet" href="./app.css"><script src="app.js" defer></script><style>.timer{font-size:clamp(3.8rem,16vw,8rem);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin:.55em 0 .22em;text-align:center;letter-spacing:-.06em}progress{display:block;width:100%;height:.75rem;accent-color:#9a5df3}.center{justify-content:center}.status{text-align:center}</style></head><body><main class="shell"><header class="top"><a href="https://juano-labs.juano-xd-gl.chatgpt.site/">← Juano Labs</a><h1>Focus Sprint</h1><p>Pick a duration and give one task your full attention.</p></header><section class="panel" aria-label="Focus timer"><div class="field"><label for="duracion">Session length</label><select id="duracion"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="45">45 minutes</option></select></div><p class="timer" id="reloj" role="timer" aria-label="Time remaining">25:00</p><progress id="barra" max="1500" value="0" aria-label="Session progress"></progress><div class="actions center"><button id="control" type="button">Start</button><button id="reiniciar" type="button">Reset</button></div><p id="estado" class="status" role="status">Ready to start.</p></section><footer><small><a href="https://www.instagram.com/diegx_xd_gl/" target="_blank" rel="noopener noreferrer">Follow @diegx_xd_gl</a></small></footer></main></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foco 25 · Temporizador Pomodoro con sonidos ambiente · Juano Labs</title>
+<meta name="description" content="Pomodoro bonito y sin distracciones: ciclos automáticos, lluvia y ruido marrón, estadísticas, racha de días y aviso al terminar. Gratis y sin cuenta.">
+<meta property="og:title" content="Foco 25 ⏱️ · Enfócate de verdad">
+<meta property="og:description" content="Pomodoro con lluvia, ruido marrón, estadísticas y racha. Gratis.">
+<meta property="og:image" content="https://juanogloja.github.io/foco-25/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+<link rel="stylesheet" href="assets/jl.css">
+<style>
+.timer{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:14}
+.timer .bg{stroke:rgba(255,255,255,.08)}
+.timer .fg{stroke:url(#g);stroke-linecap:round;transition:stroke-dashoffset .5s linear;filter:drop-shadow(0 0 14px rgba(255,61,129,.55))}
+.timer .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.timer .time{font:900 clamp(3.4rem,13vw,5.4rem)/1 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.timer .phase{font:700 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+.dots{display:flex;gap:.4rem;justify-content:center;margin-top:.7rem}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--card2);border:1px solid var(--line2)}
+.dots i.on{background:var(--grad);border:0}
+.focus-on .jl-top,.focus-on .hero,.focus-on footer{opacity:.25;transition:opacity .6s}
+.focus-on .jl-top:hover,.focus-on footer:hover{opacity:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;height:110px}
+.week div{display:grid;gap:.3rem;justify-items:center;height:100%;align-content:end}
+.week i{display:block;width:100%;max-width:30px;border-radius:8px 8px 3px 3px;background:var(--grad);min-height:4px}
+.week span{font:700 .68rem var(--mono);color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.stats div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:.7rem}
+.stats b{display:block;font-size:1.5rem;font-weight:900}
+.stats span{font:700 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+</style>
+<script defer src="assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="foco-25">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Modo monje activado</span>
+    <h1>Enfócate <span class="g">de verdad</span>.</h1>
+    <p class="lead">Pomodoro con lluvia o ruido marrón, ciclos automáticos y una racha que no vas a querer romper.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" style="text-align:center" aria-label="Temporizador">
+      <div class="chips" id="presets" style="justify-content:center"></div>
+      <div class="timer">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset=".5" stop-color="#ff3d81"/><stop offset="1" stop-color="#ffa53b"/></linearGradient></defs>
+          <circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="arco" cx="100" cy="100" r="88"/></svg>
+        <div class="center"><div class="time" id="tiempo" role="timer" aria-live="off">25:00</div><div class="phase" id="fase">Foco</div><div class="dots" id="dots"></div></div>
+      </div>
+      <input class="in" id="tarea" maxlength="60" placeholder="¿En qué te vas a enfocar?" style="text-align:center">
+      <div class="row" style="justify-content:center">
+        <button class="btn p big" id="iniciar" type="button">▶ Empezar</button>
+        <button class="btn big" id="saltar" type="button" aria-label="Saltar fase">⏭</button>
+        <button class="btn big ghost" id="reset" type="button" aria-label="Reiniciar">↺</button>
+      </div>
+      <p class="dim" style="font-size:.82rem;margin:0"><b>Espacio</b> empieza/pausa · <b>R</b> reinicia · <b>S</b> salta</p>
+    </section>
+    <section class="stack">
+      <div class="card stack">
+        <h2 class="t">🎧 Sonido ambiente</h2>
+        <div class="chips" id="sonidos"></div>
+        <input type="range" id="vol" min="0" max="100" value="45" aria-label="Volumen">
+      </div>
+      <div class="card stack">
+        <div class="row between"><h2 class="t" style="margin:0">📊 Tu progreso</h2><button class="btn sm" id="historia" type="button">📲 Historia</button></div>
+        <div class="stats">
+          <div><span>Hoy</span><b id="hoy">0m</b></div>
+          <div><span>Sesiones</span><b id="sesiones">0</b></div>
+          <div><span>Racha</span><b id="racha">0🔥</b></div>
+        </div>
+        <div class="week" id="semana" aria-label="Minutos por día esta semana"></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
