@@ -1,17 +1,11 @@
-# Foco 25
+# Focus Sprint
 
-Un temporizador para dedicarle un bloque a una tarea.
+Choose a focus duration and start the timer. Pause, resume or restart at any time.
 
-[Probar la demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/foco-25/index.html) · [Ver Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
+[Try the live demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/foco-25/) · [Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
 
-## Cómo usarlo
+## Run it locally
 
-Selecciona la duración, pulsa **Iniciar** y usa **Pausar**, **Continuar** o **Reiniciar** cuando lo necesites.
+From this folder, run `python3 -m http.server 8080` and open http://localhost:8080/. No package install or API key is needed.
 
-## Cómo ejecutarlo
-
-Sirve esta carpeta con cualquier servidor de archivos estáticos y abre index.html. Por ejemplo, ejecuta python -m http.server 8000 desde esta carpeta y abre http://localhost:8000. No hay paso de compilación ni dependencias externas. Si activas GitHub Pages, selecciona la rama principal y la carpeta raíz (/).
-
-## Juano Labs
-
-[Instagram · @diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)
+Made something cool? Tag **[@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** on Instagram.

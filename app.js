@@ -7,24 +7,24 @@ function pintar(){
  const s=Math.ceil(restante/1000), m=Math.floor(s/60), r=s%60;
  reloj.textContent=String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
  barra.max=total;barra.value=total-restante;
- document.title=(fin!==null?reloj.textContent+' · ':'')+'Foco 25 · Juano Labs';
+ document.title=(fin!==null?reloj.textContent+' · ':'')+'Focus Sprint · Juano Labs';
  if(restante===0&&fin!==null){
-  detener();control.textContent='Empezar de nuevo';estado.textContent='Bloque terminado. Es hora de descansar.';
+  detener();control.textContent='Start again';estado.textContent='Session complete. Time for a break.';
  }
 }
 function detener(){clearInterval(intervalo);intervalo=null;fin=null;}
 function reiniciar(){
- detener();total=Number(duracion.value)*60000;restante=total;control.textContent='Iniciar';
- estado.textContent='Listo para empezar.';pintar();
+ detener();total=Number(duracion.value)*60000;restante=total;control.textContent='Start';
+ estado.textContent='Ready to start.';pintar();
 }
 control.onclick=()=>{
  if(fin!==null){
   pintar();
   if(restante===0)return;
-  detener();control.textContent='Continuar';estado.textContent='En pausa.';pintar();return;
+  detener();control.textContent='Resume';estado.textContent='Paused.';pintar();return;
  }
  if(restante===0)restante=total;
- fin=Date.now()+restante;control.textContent='Pausar';estado.textContent='Bloque en curso.';
+ fin=Date.now()+restante;control.textContent='Pause';estado.textContent='Focus session in progress.';
  intervalo=setInterval(pintar,125);pintar();
 };
 $('reiniciar').onclick=reiniciar;
